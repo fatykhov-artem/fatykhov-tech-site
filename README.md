@@ -1,0 +1,1 @@
+# fatykhov-tech-site
