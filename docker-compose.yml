@@ -23,13 +23,19 @@ services:
     build:
       context: ./backend
     container_name: fatykhov-tech-backend
+    env_file:
+      - path: ./backend/.env
+        required: false
     environment:
       APP_NAME: ${APP_NAME:-Fatykhov Tech API}
       APP_ENV: ${APP_ENV:-development}
       DEBUG: ${DEBUG:-false}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-fatykhov}:${POSTGRES_PASSWORD:-fatykhov}@db:5432/${POSTGRES_DB:-fatykhov_tech}
+      MEDIA_ROOT: /app/media
     ports:
       - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - media_data:/app/media
     depends_on:
       db:
         condition: service_healthy
@@ -48,6 +54,7 @@ services:
     container_name: fatykhov-tech-frontend
     environment:
       NUXT_API_BASE: http://backend:8000
+      NUXT_PUBLIC_API_BASE: http://localhost:8000
     ports:
       - "${FRONTEND_PORT:-3000}:3000"
     depends_on:
@@ -57,3 +64,4 @@ services:
 
 volumes:
   postgres_data:
+  media_data:

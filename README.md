@@ -19,6 +19,7 @@ docker compose up -d --build
 Сервисы:
 
 - Главная страница: <http://localhost:3000/>
+- Административная панель: <http://localhost:3000/admin>
 - Swagger UI: <http://localhost:8000/docs>
 - Backend API: <http://localhost:8000/>
 - Health check: <http://localhost:8000/health>
@@ -64,13 +65,42 @@ npm run dev
 
 Для локального backend нужен PostgreSQL на `localhost:5432`; параметры подключения задаются в `backend/.env` (шаблон — `backend/.env.example`).
 
+## Авторизация администратора
+
+Вход выполняется по одноразовому пятизначному коду из Telegram-бота. Код действует 30 секунд, привязан к браузеру через HttpOnly cookie, хранится только в памяти backend и не возвращается в API. После входа создаётся административная сессия (in-memory), защищённая HttpOnly cookie и CSRF-токеном.
+
+Заполните в `backend/.env`:
+
+- `TELEGRAM_BOT_TOKEN` — токен Telegram-бота.
+- `TELEGRAM_ADMIN_CHAT_ID` — ID личного чата администратора (именно он используется как получатель).
+- `TELEGRAM_ADMIN_USERNAME` — необязательное имя для справки, не используется для проверки личности.
+- `CORS_ORIGINS` — разрешённый origin frontend (локально `http://localhost:3000`).
+- `AUTH_COOKIE_SECURE=true` и `AUTH_COOKIE_SAMESITE` — для production-окружения.
+
+Остальные параметры TTL, попыток, частоты отправки и сессии имеют значения по умолчанию и перечислены в `backend/.env.example`. Файл `backend/.env` исключён из Git. Docker Compose подхватывает его в backend-контейнер; секреты не попадают в frontend и логи.
+
+## Обложки публикаций и типы
+
+Обложки публикаций можно задать внешней ссылкой или загрузить через административную панель. Загрузка доступна только администратору:
+
+- `POST /api/admin/uploads/images` — принимает JPEG, PNG, WebP и GIF (формат определяется по сигнатуре файла), проверяет размер и сохраняет файл под случайным именем в `MEDIA_ROOT`.
+- `GET /media/{filename}` — публичная выдача загруженных изображений.
+
+В Docker каталог хранилища подключён как volume `media_data` (`/app/media`), поэтому файлы сохраняются после перезапуска контейнеров. Параметры `MEDIA_ROOT`, `MEDIA_PUBLIC_BASE_URL` (публичный адрес backend, используемый в сохранённых URL) и `MEDIA_MAX_UPLOAD_BYTES` задаются в `backend/.env` (шаблон — `backend/.env.example`).
+
+Типы публикаций (`publication_types`: название и цвет) и публикации (`publications.type_id`) хранятся в PostgreSQL. Миграция Alembic `0003_publication_types` переносит существующие типы и привязывает к ним публикации. Цвет типа используется для акцентной линии карточки и предзаголовка; смена цвета типа сразу отражается на всех связанных публикациях. Типы создаются и редактируются через защищённые маршруты `/api/admin/publication-types`.
+
 ## Проверки
 
 ```powershell
 cd backend
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m alembic current
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
 ```
+
+Автотесты используют fake Telegram API и fake clock, поэтому не отправляют реальные сообщения и не зависят от PostgreSQL.
 
 ```powershell
 cd frontend
@@ -90,8 +120,10 @@ npm run build
 │   │   ├── schemas/
 │   │   └── main.py
 │   ├── alembic/
+│   ├── tests/
 │   ├── alembic.ini
 │   ├── requirements.txt
+│   ├── requirements-dev.txt
 │   ├── .env.example
 │   └── Dockerfile
 ├── frontend/

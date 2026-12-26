@@ -13,7 +13,7 @@ SOCIALS = [
     SocialLink(
         icon="github",
         label="GitHub",
-        href="https://github.com/",
+        href="https://github.com/fatykhov-artem",
     ),
     SocialLink(
         icon="telegram",

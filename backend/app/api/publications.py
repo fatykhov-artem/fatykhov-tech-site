@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.database import get_db
 from app.models.publication import Publication
@@ -19,5 +19,9 @@ DbSession = Annotated[Session, Depends(get_db)]
     summary="List publications",
 )
 def list_publications(session: DbSession) -> list[Publication]:
-    statement = select(Publication).order_by(Publication.id)
-    return list(session.scalars(statement).all())
+    statement = (
+        select(Publication)
+        .options(joinedload(Publication.publication_type))
+        .order_by(Publication.id)
+    )
+    return list(session.scalars(statement).unique().all())

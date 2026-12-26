@@ -31,6 +31,7 @@ venv/
 backend/.venv/
 backend/venv/
 backend/env/
+backend/media/
 
 # Caches and test artifacts
 .cache/

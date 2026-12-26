@@ -27,10 +27,10 @@ export interface HeroContent {
 export interface Publication {
   id: number
   imageUrl: string
-  accentColor: string
-  preheaderColor: string
   preheaderText: string | null
+  typeId: number
   type: string
+  typeColor: string
   platform: string
   title: string
   linkText: string

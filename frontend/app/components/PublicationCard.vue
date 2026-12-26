@@ -7,8 +7,8 @@ const props = defineProps<{
 }>()
 
 const cardStyle = computed<Record<string, string>>(() => ({
-  '--ftui-accent': props.item.accentColor,
-  '--ftui-preheader-color': props.item.preheaderColor,
+  '--ftui-accent': props.item.typeColor,
+  '--ftui-preheader-color': props.item.typeColor,
 }))
 </script>
 

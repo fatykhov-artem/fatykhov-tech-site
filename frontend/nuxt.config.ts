@@ -5,7 +5,11 @@ export default defineNuxtConfig({
     '~/assets/styles/tokens.css',
     '~/assets/styles/ftui.css',
     '~/assets/styles/base.css',
+    '~/assets/styles/admin.css',
   ],
+  routeRules: {
+    '/admin': { ssr: false },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
@@ -18,6 +22,9 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     apiBase: 'http://localhost:8000',
+    public: {
+      apiBase: 'http://localhost:8000',
+    },
   },
   typescript: {
     strict: true,
