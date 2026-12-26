@@ -1,0 +1,59 @@
+name: fatykhov-tech
+
+services:
+  db:
+    image: postgres:18.7
+    container_name: fatykhov-tech-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fatykhov_tech}
+      POSTGRES_USER: ${POSTGRES_USER:-fatykhov}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fatykhov}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    container_name: fatykhov-tech-backend
+    environment:
+      APP_NAME: ${APP_NAME:-Fatykhov Tech API}
+      APP_ENV: ${APP_ENV:-development}
+      DEBUG: ${DEBUG:-false}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-fatykhov}:${POSTGRES_PASSWORD:-fatykhov}@db:5432/${POSTGRES_DB:-fatykhov_tech}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: fatykhov-tech-frontend
+    environment:
+      NUXT_API_BASE: http://backend:8000
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

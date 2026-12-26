@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="78%" cy="70%" r="88%">
+      <stop offset="0" stop-color="#25292b"/>
+      <stop offset=".57" stop-color="#141618"/>
+      <stop offset="1" stop-color="#101214"/>
+    </radialGradient>
+    <pattern id="lines" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(66)">
+      <line x1="26" y1="0" x2="27" y2="48" stroke="#b8bec0" stroke-opacity=".035" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="500" fill="url(#bg)"/>
+  <rect width="1080" height="500" fill="url(#lines)"/>
+  <g fill="none" stroke="#b1b8ba" transform="translate(900 505) rotate(17)">
+    <circle r="330" stroke-opacity=".16"/>
+    <circle r="380" stroke-opacity=".04"/>
+    <circle r="430" stroke-opacity=".03"/>
+  </g>
+</svg>

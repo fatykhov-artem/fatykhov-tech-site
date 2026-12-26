@@ -1,0 +1,3 @@
+@font-face{font-family:"FTUI Inter";src:url('/fonts/Inter.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+:where([data-ft-ui]){color-scheme:dark;--ftui-bg:#090a0b;--ftui-hero:#08090a;--ftui-panel:#0f1113;--ftui-cover:#111315;--ftui-text:#fafaf9;--ftui-muted:#96999c;--ftui-secondary:#b7b9ba;--ftui-line:#26282a;--ftui-border:#303336;--ftui-yellow:#ffd66a;--ftui-blue:#6aabff;--ftui-pink:#ff6ac3;--ftui-font:"FTUI Inter",Arial,sans-serif;--ftui-radius:12px;--ftui-gutter:clamp(20px,5vw,96px);--ftui-action-border:#343638;--ftui-action-bg:#1a1b1c;--ftui-action-hover-bg:#292a2b;--ftui-action-hover-border:#737578;--ftui-gap:clamp(16px,1.8vw,28px)}
+

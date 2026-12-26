@@ -1,0 +1,23 @@
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: #090a0b;
+}
+
+.ft-page {
+  margin: auto;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    color-scheme: dark;
+    scroll-behavior: auto !important;
+  }
+}
